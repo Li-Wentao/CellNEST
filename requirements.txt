@@ -49,7 +49,7 @@ psutil==5.9.8
 ptyprocess==0.7.0
 pure-eval==0.2.2
 Pygments==2.17.2
-pygraphviz==1.12
+# pygraphviz==1.12
 pynndescent==0.5.11
 pyparsing==3.1.2
 python-dateutil==2.9.0.post0
@@ -72,8 +72,8 @@ stdlib-list==0.10.0
 threadpoolctl==3.4.0
 toolz==0.12.1
 torch==1.13.1+cu117
-torch-scatter==2.1.2
-torch-sparse==0.6.18
+# torch-scatter==2.1.2
+# torch-sparse==0.6.18
 torch_geometric==2.5.2
 torchaudio==0.13.1+cu117
 torchvision==0.14.1+cu117

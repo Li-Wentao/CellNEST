@@ -53,13 +53,20 @@ if __name__ == "__main__":
     parser.add_argument( '--output_all', type=int, default=1, help='Set it to 1 to output all communications')
     args = parser.parse_args()
 
-    args.metadata_from = args.metadata_from + args.data_name + '/'
-    args.data_from = args.data_from + args.data_name + '/'
-    args.embedding_path  = args.embedding_path + args.data_name + '/'
-    args.output_path = args.output_path + args.data_name + '/'
+    # args.metadata_from = args.metadata_from + args.data_name + '/'
+    # args.data_from = args.data_from + args.data_name + '/'
+    # args.embedding_path  = args.embedding_path + args.data_name + '/'
+    # args.output_path = args.output_path + args.data_name + '/'
+    
     if not os.path.exists(args.output_path):
         os.makedirs(args.output_path)
 
+    print("\n" + "="*100)
+    print("CellNEST Output Postprocessing Parameters:")
+    print("="*100)
+    for arg, value in vars(args).items():
+        print(f"{arg.ljust(25)}: {value}")
+    print("="*100 + "\n")
 ##################### get metadata: barcode_info ###################################
  
 

@@ -142,7 +142,7 @@ def train_CellNEST(args, data_loader, in_channels):
     Returns: [to be]
 
     """
-    loss_curve = np.zeros((args.num_epoch//500+1))
+    loss_curve = np.zeros((args.num_epoch))
     loss_curve_counter = 0
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -200,7 +200,7 @@ def train_CellNEST(args, data_loader, in_channels):
             DGI_all_loss.append(DGI_loss.item())
             DGI_optimizer.step()
 
-        if ((epoch)%500) == 0:
+        if ((epoch)%1) == 0:
             print('Epoch: {:03d}, Loss: {:.4f}'.format(epoch+1, np.mean(DGI_all_loss)))
             loss_curve[loss_curve_counter] = np.mean(DGI_all_loss)
             loss_curve_counter = loss_curve_counter + 1

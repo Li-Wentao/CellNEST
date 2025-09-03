@@ -42,6 +42,12 @@ if __name__ == "__main__":
     parser.add_argument( '--database_path', type=str, default='database/CellNEST_database.csv' , help='Provide your desired ligand-receptor database path here. Default database is a combination of CellChat and NicheNet database.') 
     
     args = parser.parse_args()
+    print("\n" + "="*100)
+    print("CellNEST Data Preprocessing Parameters:")
+    print("="*100)
+    for arg, value in vars(args).items():
+        print(f"{arg.ljust(25)}: {value}")
+    print("="*100 + "\n")
     
     if args.data_to == 'input_graph/':
         args.data_to = args.data_to + args.data_name + '/'
@@ -89,7 +95,10 @@ if __name__ == "__main__":
             cell_barcode = np.array(adata_h5.obs_names) #obs.index)
             print('Number of barcodes: %d'%cell_barcode.shape[0])
             print('Applying quantile normalization')
-            temp = qnorm.quantile_normalize(np.transpose(sparse.csr_matrix.toarray(adata_h5.X)))  #https://en.wikipedia.org/wiki/Quantile_normalization
+            if type(adata_h5.X) is csr_matrix:
+                temp = qnorm.quantile_normalize(np.transpose(sparse.csr_matrix.toarray(adata_h5.X)))  #https://en.wikipedia.org/wiki/Quantile_normalization
+            else:
+                temp = qnorm.quantile_normalize(np.transpose(adata_h5.X))
             cell_vs_gene = np.transpose(temp)
     else: # Data is not available in Space Ranger output format
         # read the mtx file

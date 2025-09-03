@@ -41,7 +41,13 @@ if __name__ == "__main__":
     parser.add_argument( '--load_model_name', type=str, default='None' , help='Provide the model name that you want to reload')
     #============================================================================
     args = parser.parse_args() 
-
+    print("\n" + "="*100)
+    print("CellNEST Run Parameters:")
+    print("="*100)
+    for arg, value in vars(args).items():
+        print(f"{arg.ljust(25)}: {value}")
+    print("="*100 + "\n")
+    
     #parser.add_argument( '--options', type=str)
     #parser.add_argument( '--withFeature', type=str, default='r1') 
     #parser.add_argument( '--workflow_v', type=int, default=1)
@@ -53,8 +59,10 @@ if __name__ == "__main__":
     else:
         args.training_data = args.training_data + args.data_name + '/' + args.data_name + '_' + 'adjacency_records'
     '''
-
-    args.training_data = args.training_data + args.data_name + '/' + args.data_name + '_' + 'adjacency_records'
+    
+    # # Remove the data_name
+    # args.training_data = args.training_data + args.data_name + '/' + args.data_name + '_' + 'adjacency_records'
+    args.training_data = args.training_data + args.data_name + '_' + 'adjacency_records'
 
     if args.total_subgraphs > 1 :
         node_id_sorted = args.metadata_to + args.data_name + '/'+ args.data_name+'_'+'node_id_sorted_xy'

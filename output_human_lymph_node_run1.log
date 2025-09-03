@@ -1,0 +1,11 @@
+V1_Human_Lymph_Node_spatial, 1, input_graph/V1_Human_Lymph_Node_spatial/V1_Human_Lymph_Node_spatial_adjacency_records, 512
+------------------------Model and Training Details--------------------------
+Namespace(data_name='V1_Human_Lymph_Node_spatial', model_name='CellNEST_V1_Human_Lymph_Node_spatial_r1', run_id=1, num_epoch=100, model_path='model/V1_Human_Lymph_Node_spatial/', embedding_path='embedding_data/V1_Human_Lymph_Node_spatial/', hidden=512, training_data='input_graph/V1_Human_Lymph_Node_spatial/V1_Human_Lymph_Node_spatial_adjacency_records', heads=1, dropout=0, lr_rate=1e-05, manual_seed='no', seed=None, total_subgraphs=1, metadata_to='metadata/', load=0, load_model_name='None')
+cpu
+Node feature matrix: X has dimension  (4035, 4035)
+Total number of edges in the input graph is 2662478
+Input graph generation done
+incoming channel 4035
+Saving init model state ...
+Epoch: 001, Loss: 1.3865
+making the bundle to save
